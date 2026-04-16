@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Analysis - Operations Cockpit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c1c7d2",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "tertiary": "#005b67",
+                        "secondary-container": "#87bcfe",
+                        "secondary": "#24609d",
+                        "inverse-surface": "#1e3148",
+                        "primary-container": "#2b6cb0",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#071c32",
+                        "tertiary-container": "#007584",
+                        "on-tertiary-fixed": "#001f25",
+                        "surface-dim": "#c8dbf9",
+                        "primary": "#005394",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#c1f4ff",
+                        "surface-variant": "#d2e4ff",
+                        "outline": "#727782",
+                        "on-primary-fixed": "#001c38",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed": "#a0efff",
+                        "surface-container-highest": "#d2e4ff",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#a2c9ff",
+                        "on-surface-variant": "#414750",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#071c32",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#a1c9ff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#d2e4ff",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#004881",
+                        "on-secondary-container": "#004b84",
+                        "surface-tint": "#1960a3",
+                        "on-secondary-fixed": "#001c37",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary-fixed-variant": "#004e59",
+                        "on-primary-container": "#e1ecff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#61d6eb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#004880"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #00539420; border-radius: 10px; }
+        
+        /* Drawer animation */
+        .drawer-panel {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .drawer-open {
+            transform: translateX(0);
+        }
+        .drawer-closed {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- SideNavBar Component Implementation -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f8f9ff] dark:bg-slate-950 shadow-[4px_0_24px_rgba(7,28,50,0.04)] flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">factory</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#005394] dark:text-blue-400 font-manrope uppercase">Fujian Intelligence</h1>
+<p class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Architectural Authority</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 border-l-4 border-[#005394] bg-[#eff4ff] text-[#005394] dark:bg-blue-900/20 dark:text-blue-300 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">trending_up</span> Sales
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">factory</span> Production
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">payments</span> Price Strategy
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">psychology</span> AI Office
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded-sm" href="#">
+<span class="material-symbols-outlined">database</span> Data Management
+        </a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-white py-3 rounded-sm font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.99] transition-all">
+<span class="material-symbols-outlined text-sm">add</span> New Analysis
+        </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Component Implementation -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-[#005394]/10 flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-8">
+<span class="font-manrope font-bold text-xl text-[#005394] dark:text-blue-400">Operations Cockpit</span>
+<nav class="flex gap-6">
+<a class="text-slate-400 font-medium hover:text-slate-600 py-5 transition-all" href="#">2024</a>
+<a class="text-slate-400 font-medium hover:text-slate-600 py-5 transition-all" href="#">October</a>
+<a class="text-[#005394] border-b-2 border-[#005394] py-5 font-bold" href="#">Real-time</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Global Filters Integration -->
+<div class="flex items-center gap-2 mr-2">
+<div class="bg-surface-container-low px-3 py-1.5 rounded-sm flex items-center gap-2 border border-[#005394]/10 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm text-primary">location_on</span>
+<span class="text-xs font-bold">Fujian Region</span>
+<span class="material-symbols-outlined text-xs">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-sm pl-10 pr-4 py-1.5 text-sm w-48 focus:ring-1 focus:ring-primary focus:w-64 transition-all" placeholder="Search strategy..." type="text"/>
+</div>
+<div class="flex items-center gap-3 border-l border-[#005394]/10 pl-4">
+<button class="bg-primary/5 text-primary px-4 py-1.5 rounded-sm text-sm font-bold flex items-center gap-2 hover:bg-primary/10 transition-colors" onclick="toggleDrawer('ai-insight-drawer')">
+<span class="material-symbols-outlined text-sm">psychology</span> AI Insights
+                </button>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 p-1.5 cursor-pointer rounded">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 p-1.5 cursor-pointer rounded">settings</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 p-1.5 cursor-pointer rounded">help</span>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-1 border border-primary/10">
+<img alt="Executive User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN3OkrlR2Ap3EtxcPXl_rDqJ4xPwexgMeEMLKg5fRvUCHidxiyA2N4xp2HkUoqXq00l1fqP6a7B8rMTlnKScLpN7TD5tB0er5o_YYfOrHYED83qZmT_q5FN2xckGmaSxDgJX1r8QVtJ2Q6ccHEudagARIXGCU9ZaMu3hLPWYlW9B7WSQWmlj-0OO5WiCPnu6pYcdlKe2sMwpKw_uLMH5F4Q-7PBot_YYEdTL5X8k8C0eCOO68S4NRej_cZc2ceCfyc6VBylu1d0nkE"/>
+</div>
+</div>
+</div>
+</header>
+<div class="pt-24 px-8 pb-12">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Sales Analysis Dashboard</p>
+<h2 class="text-3xl font-extrabold text-on-surface font-headline tracking-tight">Regional Performance Metrics</h2>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-lowest text-primary px-4 py-2 border border-primary/20 text-sm font-bold flex items-center gap-2 hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filters
+                </button>
+<button class="bg-primary text-white px-4 py-2 text-sm font-bold flex items-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">ios_share</span> Strategy Export
+                </button>
+</div>
+</div>
+<!-- KPI Row - Primary Focus -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 transition-all hover:bg-surface-container-high relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-label">Sales Volume (MT)</p>
+<span class="material-symbols-outlined text-primary text-lg">analytics</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black font-headline text-on-surface">428,500</h3>
+<span class="text-xs font-bold text-tertiary flex items-center">+4.2%</span>
+</div>
+<div class="mt-4 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 transition-all hover:bg-surface-container-high relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-label">Sales Revenue (RMB)</p>
+<span class="material-symbols-outlined text-primary text-lg">payments</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black font-headline text-on-surface">154.2M</h3>
+<span class="text-xs font-bold text-tertiary flex items-center">+1.8%</span>
+</div>
+<div class="mt-4 h-8">
+<div class="flex items-end h-full gap-1">
+<div class="bg-primary/20 w-full h-[40%]"></div>
+<div class="bg-primary/20 w-full h-[60%]"></div>
+<div class="bg-primary/20 w-full h-[55%]"></div>
+<div class="bg-primary/20 w-full h-[80%]"></div>
+<div class="bg-primary w-full h-[95%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 transition-all hover:bg-surface-container-high relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-label">Average Price (MT)</p>
+<span class="material-symbols-outlined text-primary text-lg">local_offer</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black font-headline text-on-surface">360.20</h3>
+<span class="text-xs font-bold text-error flex items-center">-0.5%</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-4 italic font-medium">Market Benchmark: 358.50</p>
+</div>
+<div class="bg-surface-container-lowest p-6 transition-all hover:bg-surface-container-high relative overflow-hidden ring-1 ring-primary/10">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-label">Plan Completion</p>
+<span class="material-symbols-outlined text-tertiary text-lg">task_alt</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-black font-headline text-on-surface">94.8%</h3>
+<span class="text-xs font-bold text-tertiary flex items-center">+2.1%</span>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="h-1 flex-1 bg-tertiary"></div>
+<div class="h-1 flex-1 bg-tertiary"></div>
+<div class="h-1 flex-1 bg-tertiary"></div>
+<div class="h-1 flex-1 bg-tertiary"></div>
+<div class="h-1 flex-1 bg-slate-100"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Chart Area - Heatmaps (Primary Focus) -->
+<div class="col-span-12 lg:col-span-12 space-y-8">
+<div class="grid grid-cols-2 gap-8">
+<!-- Sales Heatmap -->
+<div class="bg-surface-container-lowest p-6 h-[400px] flex flex-col cursor-pointer group hover:shadow-lg transition-all" onclick="openDrillDown('Fujian Region Heatmap')">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-lg">Regional Sales Heatmap</h4>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Live Density</span>
+<span class="material-symbols-outlined text-xs text-slate-300 group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+</div>
+<div class="flex-1 bg-slate-50 relative overflow-hidden rounded-sm">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="abstract satellite view of coastal industrial region with colorized heat density map overlay in blue and teal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaZkD-lgziHerQ_KGy5eJtkpBh4R9Ejz6_J1ipuyzRVOxApSMO3UVobo8g3_-ED03Uml_DVlkvG14Sd6a3GY_Q8t5zlUKvdkNjo4DPAsop5XAxp2Tqj3ha8jaGOgwBoGWDfg27MZtX7EnXIsAcYyvlcYU609w6n2kswZn4z06kBFV8CUB9IpCJPhTPb1kSCvYCRIz7FzcI0Y-VsVaeMWG8OL_Rt_NNquqX1bY_OqIiEjpRbm-anGeQkWzGhqRsawKsEK83ZcjUJ0N_"/>
+<div class="absolute inset-0 p-4 pointer-events-none">
+<div class="absolute top-1/4 left-1/3 w-24 h-24 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
+<div class="absolute bottom-1/3 right-1/4 w-32 h-32 bg-tertiary/20 rounded-full blur-3xl"></div>
+<div class="absolute top-[20%] left-[30%] bg-white/90 backdrop-blur px-2 py-1 rounded-sm shadow-sm border border-primary/10 pointer-events-auto cursor-pointer hover:scale-105 transition-transform" onclick="event.stopPropagation(); openDrillDown('Fuzhou Zone Details')">
+<p class="text-[9px] font-bold text-primary">Fuzhou Zone</p>
+<p class="text-xs font-bold">128.4k MT</p>
+</div>
+<div class="absolute bottom-[40%] right-[25%] bg-white/90 backdrop-blur px-2 py-1 rounded-sm shadow-sm border border-primary/10 pointer-events-auto cursor-pointer hover:scale-105 transition-transform" onclick="event.stopPropagation(); openDrillDown('Xiamen Zone Details')">
+<p class="text-[9px] font-bold text-primary">Xiamen Zone</p>
+<p class="text-xs font-bold">95.2k MT</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Heatmap -->
+<div class="bg-surface-container-lowest p-6 h-[400px] flex flex-col cursor-pointer group hover:shadow-lg transition-all" onclick="openDrillDown('Price Index Drill-down')">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-lg">Regional Price Index</h4>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Market Fluctuations</span>
+<span class="material-symbols-outlined text-xs text-slate-300 group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+</div>
+<div class="flex-1 bg-slate-50 relative overflow-hidden rounded-sm">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="conceptual data visualization of regional map with vertical spikes representing price points in varying shades of industrial blue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzrdSvDwugT77nv9ubQ4B_AGtZcs9nnyOvme17-6Uyxb4FBYARRidkBSr5xBmP_tfWPnsfB30HDnhiLIQ6XuzoNiG_355pUF0QbD6XffNIhg-KH04bguU6LwBrDAZipPSGu3i20WHGy91ztOPm2Dt7RlKUmL03OYMUC3vzsFNHEbyBF1rpFG1YWAVF23IZMTzSn9sVMc4JEETiIpxP6YsHdanmie2uDitfwiiYYwJUjpLMOYFKFSo5eb2mQWv_5BpPzkgb9KrI8e0h"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="flex gap-1 h-32 items-end">
+<div class="w-3 bg-primary/40 h-[40%]"></div>
+<div class="w-3 bg-primary/60 h-[70%]"></div>
+<div class="w-3 bg-primary h-[100%]"></div>
+<div class="w-3 bg-primary/80 h-[85%]"></div>
+<div class="w-3 bg-primary/50 h-[55%]"></div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Avg Premium</p>
+<p class="text-xl font-black font-headline text-primary">+12.5%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Sections -->
+<div class="grid grid-cols-2 gap-8">
+<!-- Product Model -->
+<div class="bg-surface-container-lowest p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-lg">Product Specification Summary</h4>
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="w-2 h-2 rounded-full bg-primary/40"></span>
+<span class="w-2 h-2 rounded-full bg-primary/10"></span>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-[10px] font-bold uppercase text-slate-500">
+<tr>
+<th class="p-3">Model</th>
+<th class="p-3">Volume (MT)</th>
+<th class="p-3">Avg Price</th>
+<th class="p-3">Status</th>
+</tr>
+</thead>
+<tbody class="text-sm font-medium">
+<tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer" onclick="openDrillDown('P.O 42.5 Performance')">
+<td class="p-3">P.O 42.5</td>
+<td class="p-3 tabular-nums">245,000</td>
+<td class="p-3 tabular-nums">¥365.00</td>
+<td class="p-3"><span class="text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full">Optimal</span></td>
+</tr>
+<tr class="border-b border-slate-50 bg-surface-container-lowest/50 hover:bg-slate-50/50 transition-colors cursor-pointer" onclick="openDrillDown('P.II 52.5 Performance')">
+<td class="p-3">P.II 52.5</td>
+<td class="p-3 tabular-nums">112,500</td>
+<td class="p-3 tabular-nums">¥410.50</td>
+<td class="p-3"><span class="text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full">Optimal</span></td>
+</tr>
+<tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer" onclick="openDrillDown('P.C 32.5R Performance')">
+<td class="p-3">P.C 32.5R</td>
+<td class="p-3 tabular-nums">71,000</td>
+<td class="p-3 tabular-nums">¥325.00</td>
+<td class="p-3"><span class="text-[10px] font-bold bg-error-container text-on-error-container px-2 py-0.5 rounded-full">Attention</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Customer Type -->
+<div class="bg-surface-container-lowest p-6">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-lg">Customer Segment Breakdown</h4>
+<button class="text-primary text-[10px] font-bold uppercase tracking-widest flex items-center gap-1" onclick="openDrillDown('Segment Details')">Details <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+</div>
+<div class="space-y-5">
+<div class="cursor-pointer group" onclick="openDrillDown('Infrastructure Segment Details')">
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span class="text-slate-600 group-hover:text-primary transition-colors">Infrastructure (Direct)</span>
+<span class="text-primary">54%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[54%]"></div>
+</div>
+</div>
+<div class="cursor-pointer group" onclick="openDrillDown('Dealer Network Details')">
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span class="text-slate-600 group-hover:text-primary transition-colors">Dealer Network</span>
+<span class="text-primary">32%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 w-[32%]"></div>
+</div>
+</div>
+<div class="cursor-pointer group" onclick="openDrillDown('Industrial Segment Details')">
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span class="text-slate-600 group-hover:text-primary transition-colors">Industrial Manufacturing</span>
+<span class="text-primary">14%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary/30 w-[14%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Strategy Sidebar/Drawer (Redesigned as Toggleable) -->
+<aside class="drawer-panel fixed top-0 right-0 h-screen w-96 bg-white dark:bg-slate-900 shadow-[-8px_0_32px_rgba(0,0,0,0.1)] z-[60] drawer-closed flex flex-col" id="ai-insight-drawer">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+<h3 class="font-headline font-bold text-lg">AI Strategy Office</h3>
+</div>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors" onclick="toggleDrawer('ai-insight-drawer')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+<div class="space-y-10 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-100 dark:bg-slate-800 -ml-1"></div>
+<!-- Insight Cluster 1 -->
+<div class="relative pl-6">
+<div class="absolute left-[-5px] top-0 w-3 h-3 bg-secondary rounded-full"></div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 font-label">Observation</p>
+<div class="bg-surface-container-low dark:bg-slate-800 p-4 rounded-sm mb-6">
+<p class="text-sm font-medium leading-relaxed">Fuzhou market inventory levels have dropped by 15% in the last 72 hours while demand projections increased for infrastructure projects.</p>
+</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 font-label">Judgment</p>
+<div class="p-4 border-l-4 border-tertiary bg-tertiary/5 mb-6">
+<p class="text-sm font-bold text-tertiary leading-relaxed">Supply-demand imbalance creates a high-probability window for an incremental price adjustment.</p>
+</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 font-label">Action</p>
+<div class="p-4 bg-primary text-white rounded-sm">
+<p class="text-sm font-bold mb-3">Increase unit price by +¥15/MT for P.O 42.5 in Fuzhou South District.</p>
+<button class="w-full py-2 bg-white/10 hover:bg-white/20 transition-colors text-xs font-black uppercase tracking-widest rounded-sm">Execute Strategy</button>
+</div>
+</div>
+<!-- Insight Cluster 2 -->
+<div class="relative pl-6">
+<div class="absolute left-[-5px] top-0 w-3 h-3 bg-slate-300 rounded-full"></div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 font-label">Observation</p>
+<p class="text-sm font-medium leading-relaxed">Competitor A has announced a maintenance shutdown starting Q3-Week 2.</p>
+<div class="mt-4 p-4 border-l-4 border-primary bg-primary/5">
+<p class="text-[10px] font-bold text-primary mb-1 uppercase">Recommended Action</p>
+<p class="text-xs font-bold">Priority allocation for high-volume dealers in Quanzhou area.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Drill-down Side Drawer Panel (New interaction pattern) -->
+<div class="drawer-panel fixed top-0 right-0 h-screen w-[500px] bg-white dark:bg-slate-900 shadow-[-12px_0_48px_rgba(0,0,0,0.15)] z-[70] drawer-closed flex flex-col" id="drill-down-drawer">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-surface-container-low dark:bg-slate-950">
+<div>
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest">Detail View</p>
+<h3 class="font-headline font-black text-xl" id="drill-down-title">Drill-down Analytics</h3>
+</div>
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors" onclick="toggleDrawer('drill-down-drawer')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-8">
+<!-- Placeholder for dynamic drill-down content -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-4 rounded-sm border border-slate-100">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Sub-Region Growth</p>
+<p class="text-xl font-bold text-tertiary">+12.4%</p>
+</div>
+<div class="bg-surface p-4 rounded-sm border border-slate-100">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Contribution</p>
+<p class="text-xl font-bold text-primary">34.2%</p>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                Performance Trend (L7D)
+            </h4>
+<div class="h-48 w-full bg-slate-50 dark:bg-slate-800/50 rounded-sm flex items-end justify-between p-4 gap-2">
+<div class="bg-primary/20 w-full h-[30%] rounded-t-xs"></div>
+<div class="bg-primary/30 w-full h-[45%] rounded-t-xs"></div>
+<div class="bg-primary/40 w-full h-[40%] rounded-t-xs"></div>
+<div class="bg-primary/50 w-full h-[60%] rounded-t-xs"></div>
+<div class="bg-primary/60 w-full h-[55%] rounded-t-xs"></div>
+<div class="bg-primary/80 w-full h-[75%] rounded-t-xs"></div>
+<div class="bg-primary w-full h-[90%] rounded-t-xs"></div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-sm">Actionable Micro-Insights</h4>
+<div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-sm border-l-2 border-primary">
+<p class="text-xs leading-relaxed">Specific logistics bottleneck identified in this sector. Redirecting fleet 042 to mitigate 4-hour delay.</p>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-sm border-l-2 border-tertiary">
+<p class="text-xs leading-relaxed">Price elasticity suggests a ¥5/MT margin improvement is possible with current local stock density.</p>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+<button class="w-full py-3 bg-primary text-white font-bold rounded-sm hover:bg-primary-container transition-all">
+            Generate Focused Report
+        </button>
+</div>
+</div>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-sm shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-2xl">autorenew</span>
+</button>
+<script>
+    function toggleDrawer(id) {
+        const drawer = document.getElementById(id);
+        if (drawer.classList.contains('drawer-closed')) {
+            drawer.classList.remove('drawer-closed');
+            drawer.classList.add('drawer-open');
+        } else {
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-closed');
+        }
+    }
+
+    function openDrillDown(title) {
+        document.getElementById('drill-down-title').innerText = title;
+        const drawer = document.getElementById('drill-down-drawer');
+        drawer.classList.remove('drawer-closed');
+        drawer.classList.add('drawer-open');
+    }
+</script>
+</body></html>

@@ -1,0 +1,227 @@
+{
+  "level": "L2",
+  "contract_version": "v2",
+  "period": "2025-12",
+  "rows": [
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 318894.51,
+      "amount_total": 64802308.29,
+      "avg_price": 203.21,
+      "can_drill": true
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 260056.11,
+      "amount_total": 65878621.32,
+      "avg_price": 253.32,
+      "can_drill": true
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 154002.81,
+      "amount_total": 31251225.27,
+      "avg_price": 202.93,
+      "can_drill": true
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 125054.43,
+      "amount_total": 27272878.44,
+      "avg_price": 218.09,
+      "can_drill": true
+    },
+    {
+      "region_name": "宁德",
+      "raw_region_name": "宁德销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 120155.99,
+      "amount_total": 25462692.45,
+      "avg_price": 211.91,
+      "can_drill": true
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 111743.94,
+      "amount_total": 25692052.95,
+      "avg_price": 229.92,
+      "can_drill": true
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "三明销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 103348.41,
+      "amount_total": 23009646.6,
+      "avg_price": 222.64,
+      "can_drill": true
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 77581.44,
+      "amount_total": 18535564.2,
+      "avg_price": 238.92,
+      "can_drill": true
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_name": "M32.5",
+      "spec_name": "袋装",
+      "model_spec_name": "M32.5 / 袋装",
+      "sales_volume": 59895.0,
+      "amount_total": 17765196.87,
+      "avg_price": 296.61,
+      "can_drill": true
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_name": "M32.5",
+      "spec_name": "袋装",
+      "model_spec_name": "M32.5 / 袋装",
+      "sales_volume": 56986.5,
+      "amount_total": 14237641.5,
+      "avg_price": 249.84,
+      "can_drill": true
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "model_name": "M32.5",
+      "spec_name": "袋装",
+      "model_spec_name": "M32.5 / 袋装",
+      "sales_volume": 55371.0,
+      "amount_total": 15019903.5,
+      "avg_price": 271.26,
+      "can_drill": true
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_name": "P.O42.5R",
+      "spec_name": "袋装",
+      "model_spec_name": "P.O42.5R / 袋装",
+      "sales_volume": 54065.1,
+      "amount_total": 15919591.2,
+      "avg_price": 294.45,
+      "can_drill": true
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "袋装",
+      "model_spec_name": "P.O42.5 / 袋装",
+      "sales_volume": 52936.5,
+      "amount_total": 20613238.95,
+      "avg_price": 389.4,
+      "can_drill": true
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "安砂销售部",
+      "model_name": "P.O42.5R",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5R / 散装",
+      "sales_volume": 49674.96,
+      "amount_total": 9180430.8,
+      "avg_price": 184.81,
+      "can_drill": true
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "model_name": "P.C42.5",
+      "spec_name": "袋装",
+      "model_spec_name": "P.C42.5 / 袋装",
+      "sales_volume": 36765.75,
+      "amount_total": 9920551.5,
+      "avg_price": 269.83,
+      "can_drill": true
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "安砂销售部",
+      "model_name": "P.O42.5",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5 / 散装",
+      "sales_volume": 32812.74,
+      "amount_total": 6891279.06,
+      "avg_price": 210.02,
+      "can_drill": true
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_name": "P.O42.5R",
+      "spec_name": "散装",
+      "model_spec_name": "P.O42.5R / 散装",
+      "sales_volume": 32520.78,
+      "amount_total": 6632782.56,
+      "avg_price": 203.96,
+      "can_drill": true
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_name": "P.O42.5R",
+      "spec_name": "袋装",
+      "model_spec_name": "P.O42.5R / 袋装",
+      "sales_volume": 28884.0,
+      "amount_total": 10458928.5,
+      "avg_price": 362.1,
+      "can_drill": true
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "model_name": "P.O42.5",
+      "spec_name": "袋装",
+      "model_spec_name": "P.O42.5 / 袋装",
+      "sales_volume": 24909.75,
+      "amount_total": 7476276.0,
+      "avg_price": 300.13,
+      "can_drill": true
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "三明销售区域",
+      "model_name": "M32.5",
+      "spec_name": "袋装",
+      "model_spec_name": "M32.5 / 袋装",
+      "sales_volume": 22413.0,
+      "amount_total": 5391234.0,
+      "avg_price": 240.54,
+      "can_drill": true
+    }
+  ]
+}

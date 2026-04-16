@@ -1,0 +1,68 @@
+{
+  "prompt": "我司当前价格相对市场价和竞对价处于什么位置，泉州 P.O 42.5 是否具备提价空间",
+  "conversation_id": "optional-conversation-id",
+  "history": [
+    {
+      "role": "user",
+      "content": "我司当前价格相对市场价和竞对价处于什么位置"
+    }
+  ],
+  "context": {
+    "scene": "analysis",
+    "top_menu": "经营分析",
+    "sub_menu": "价策分析",
+    "business_tab": "sales",
+    "grain": "week",
+    "level": "L2",
+    "time_range_label": "2025年12月",
+    "global_year": 2025,
+    "global_month": 12,
+    "region": "泉州",
+    "organization": "泉州建福",
+    "product": "P.O 42.5",
+    "period": "近7日",
+    "indicator": "价策分析",
+    "summary": "当前处于价策分析专题，重点判断我司成交价相对市场价和竞对价的位置，并给出区域/产品级策略建议。",
+    "trigger_source": "pricing_topic",
+    "agent_b_entry": "价策分析专题AI入口",
+    "agent_a_fields": [
+      "日期",
+      "区域",
+      "组织",
+      "产品",
+      "我司价格",
+      "市场价格",
+      "竞对名称",
+      "竞对价格",
+      "数量",
+      "库存分类",
+      "数据来源",
+      "备注"
+    ],
+    "metrics": {
+      "我司价格": "205元/吨",
+      "市场价格": "210元/吨",
+      "竞对价格": "208元/吨",
+      "价差(对市场)": "-5元/吨",
+      "价差(对竞对)": "-3元/吨",
+      "区域销量": "9.24万吨",
+      "库存压力": "中位"
+    },
+    "evidence": [
+      "我司价格低于市场价，具备向市场中枢修复的空间。",
+      "我司价格略低于竞对价，当前份额压力并未完全失控。",
+      "价策建议需要同时参考销量、库存和客户敏感度。"
+    ],
+    "detail_sample": [
+      {
+        "record_date": "2025-12-31",
+        "org_name": "泉州建福",
+        "region_name": "泉州",
+        "product_name": "P.O 42.5",
+        "quantity": 520.0,
+        "price": 205.0,
+        "customer_name": "泉州核心工程客户A"
+      }
+    ]
+  }
+}

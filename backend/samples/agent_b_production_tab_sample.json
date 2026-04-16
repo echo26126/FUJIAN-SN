@@ -1,0 +1,29 @@
+{
+  "domain": "production",
+  "grain": "month",
+  "period": "2025-12",
+  "l1": {
+    "production_output": 181540.66,
+    "production_plan": 632710.0,
+    "production_plan_completion_rate": 0.2869,
+    "mill_run_rate": 86.43,
+    "kiln_run_rate": 81.26,
+    "capacity_utilization_rate": 83.85,
+    "detail_count": 4042
+  },
+  "l2_rows": [
+    {
+      "region_name": "三明",
+      "org_name": "安砂建福",
+      "output_total": 68720.25,
+      "record_count": 1278
+    },
+    {
+      "region_name": "福州",
+      "org_name": "福州炼石",
+      "output_total": 54206.31,
+      "record_count": 1033
+    }
+  ],
+  "l3_endpoint": "/api/data/details?template_type=production_daily"
+}

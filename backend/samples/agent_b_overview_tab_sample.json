@@ -1,0 +1,35 @@
+{
+  "domain": "overview",
+  "grain": "month",
+  "global_year": 2025,
+  "global_month": 12,
+  "period": "2025-12",
+  "l1": {
+    "kpi_cards": {
+      "sales_volume": 20709.0,
+      "avg_price": 227.41,
+      "production_output": 181540.66,
+      "total_inventory": 1568.39
+    },
+    "sales_summary": {
+      "sales_volume": 20709.0,
+      "order_volume": 21622.0,
+      "avg_price": 227.41,
+      "plan_completion_rate": 0.9578
+    },
+    "inventory_summary": {
+      "cement_inventory": 823.77,
+      "clinker_inventory": 744.62,
+      "warning_status": "黄色预警"
+    },
+    "production_summary": {
+      "production_output": 181540.66,
+      "production_plan_completion_rate": 0.2869,
+      "capacity_utilization_rate": 83.85
+    },
+    "warning_summary": {
+      "high_risk_org_count": 2,
+      "medium_risk_org_count": 1
+    }
+  }
+}

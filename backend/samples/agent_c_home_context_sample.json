@@ -1,0 +1,31 @@
+{
+  "prompt": "当前首页最值得关注的问题是什么",
+  "context": {
+    "scene": "home",
+    "top_menu": "经营驾驶舱",
+    "sub_menu": "首页",
+    "business_tab": "overview",
+    "grain": "month",
+    "level": "L1",
+    "time_range_label": "2026年3月",
+    "global_year": 2026,
+    "global_month": 3,
+    "summary": "首页已完成本期判断，当前需要围绕首页发现继续下钻分析。",
+    "trigger_source": "home_ai_entry",
+    "agent_b_entry": "首页AI入口",
+    "metrics": {
+      "产量": "18.15 万吨",
+      "产量达成率": "91.0%",
+      "销售": "20.71 万吨",
+      "销售达成率": "95.8%",
+      "库存": "15.68 万吨",
+      "预警基地": "2 个",
+      "经营平衡": "68.4 分"
+    },
+    "evidence": [
+      "本期预警基地 2 个，优先处理库存压力。",
+      "销量领先区域集中在福州与三明。",
+      "AI 判断建议先看库存专题。"
+    ]
+  }
+}

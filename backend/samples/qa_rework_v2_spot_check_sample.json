@@ -1,0 +1,41 @@
+{
+  "scope": "新版经营驾驶舱与AI办公室",
+  "checks": [
+    {
+      "id": "RW-QA-01",
+      "name": "总览域口径",
+      "api": "/api/data/domain-view?domain=overview&grain=month",
+      "assert": "返回kpi_cards、sales_summary、inventory_summary、production_summary、warning_summary"
+    },
+    {
+      "id": "RW-QA-02",
+      "name": "四域取数",
+      "api": "/api/data/domain-view?domain=sales|inventory|production&grain=month",
+      "assert": "每个域均返回L1/L2/L3字段清单"
+    },
+    {
+      "id": "RW-QA-03",
+      "name": "全局时间筛选",
+      "api": "/api/data/time-options 与 global_year/global_month 过滤",
+      "assert": "可返回可选年份月份，且筛选后period与数据范围一致"
+    },
+    {
+      "id": "RW-QA-04",
+      "name": "页内粒度切换",
+      "api": "/api/data/domain-view?grain=day|month|year",
+      "assert": "三粒度均可返回对应period"
+    },
+    {
+      "id": "RW-QA-05",
+      "name": "GIS映射字段",
+      "api": "/api/data/gis-mapping",
+      "assert": "包含city_name_std/city_code/region_key/avg_price/sales_volume/inventory_total/warning_status/warning_level"
+    },
+    {
+      "id": "RW-QA-06",
+      "name": "AI上下文",
+      "api": "/api/data/ai-context?tab=overview",
+      "assert": "包含tab/time_grain/drill_level/summary/metrics/detail_sample"
+    }
+  ]
+}

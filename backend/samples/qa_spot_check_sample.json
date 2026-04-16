@@ -1,0 +1,36 @@
+{
+  "check_points": [
+    {
+      "id": "QA-01",
+      "name": "模板识别校验",
+      "method": "上传4份模板，检查template_type、stability、risk_level",
+      "expected": "4份模板均识别成功；生产日报标记有风险，其余稳定"
+    },
+    {
+      "id": "QA-02",
+      "name": "统一字段校验",
+      "method": "抽检/api/data/details返回字段",
+      "expected": "包含record_date/org_name/region_name/product_name/quantity/price/inventory_category"
+    },
+    {
+      "id": "QA-03",
+      "name": "粒度聚合校验",
+      "method": "分别请求grain=day/month/year",
+      "expected": "三种粒度均返回period并可下钻明细"
+    },
+    {
+      "id": "QA-04",
+      "name": "分域指标校验",
+      "method": "请求/api/data/domain-view?sales|production|inventory",
+      "expected": "返回L1汇总、L2列表、L3字段清单"
+    },
+    {
+      "id": "QA-05",
+      "name": "AI上下文校验",
+      "method": "请求/api/data/ai-context",
+      "expected": "返回tab/time_grain/drill_level/summary/metrics/detail_sample"
+    }
+  ],
+  "field_dictionary_ref": "backend/docs/AgentA-数据底座交付说明.md",
+  "domain_dictionary_ref": "backend/docs/AgentA-分域口径补充说明.md"
+}

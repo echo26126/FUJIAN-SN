@@ -1,0 +1,62 @@
+{
+  "L1": {
+    "overview": [
+      "kpi_cards",
+      "sales_summary",
+      "inventory_summary",
+      "production_summary",
+      "warning_summary"
+    ],
+    "sales": [
+      "sales_volume",
+      "order_volume",
+      "avg_price",
+      "tax_inclusive_price",
+      "plan_completion_rate"
+    ],
+    "production": [
+      "production_output",
+      "production_plan",
+      "production_plan_completion_rate",
+      "mill_run_rate",
+      "kiln_run_rate",
+      "capacity_utilization_rate"
+    ],
+    "inventory": [
+      "cement_inventory",
+      "clinker_inventory",
+      "total_inventory",
+      "stock_ratio",
+      "warning_status"
+    ]
+  },
+  "L2_common": [
+    "region_name",
+    "org_name",
+    "quantity_total",
+    "amount_total",
+    "avg_price",
+    "record_count",
+    "stock_ratio",
+    "warning_status"
+  ],
+  "L3_common": [
+    "record_id",
+    "batch_id",
+    "template_type",
+    "metric_name",
+    "record_date",
+    "org_name",
+    "region_name",
+    "product_name",
+    "quantity",
+    "price",
+    "amount",
+    "inventory_category",
+    "customer_name",
+    "destination",
+    "source_file_name",
+    "source_sheet_name",
+    "source_row_no"
+  ]
+}

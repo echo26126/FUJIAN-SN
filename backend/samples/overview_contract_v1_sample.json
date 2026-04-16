@@ -1,0 +1,310 @@
+{
+  "contract_version": "v1",
+  "grain": "month",
+  "period": "2025-12",
+  "kpis": {
+    "sales_volume": {
+      "value": 2128696.85,
+      "status": "ready",
+      "field_source": "fact_unified_records.quantity",
+      "filter": "metric_name=sales_delivery",
+      "aggregation": "sum(quantity)",
+      "proxy_logic": ""
+    },
+    "sales_avg_price": {
+      "value": 239.81,
+      "status": "ready",
+      "field_source": "fact_unified_records.amount, fact_unified_records.quantity",
+      "filter": "metric_name=sales_delivery",
+      "aggregation": "sum(amount)/sum(quantity)",
+      "proxy_logic": "amount 缺失时退化为 mean(price)"
+    },
+    "inventory_total": {
+      "value": 4599.64,
+      "status": "ready",
+      "field_source": "fact_unified_records.quantity",
+      "filter": "metric_name=inventory_balance and latest_period",
+      "aggregation": "sum(quantity)",
+      "proxy_logic": ""
+    },
+    "inventory_risk": {
+      "value": 0.4818,
+      "status": "degraded",
+      "field_source": "fact_unified_records.quantity",
+      "filter": "metric_name=inventory_balance and latest_period",
+      "aggregation": "current_inventory / max_base_inventory",
+      "proxy_logic": "以当期最大基地库存归一化代理库容风险"
+    },
+    "production_output": {
+      "value": 2128696.85,
+      "status": "degraded",
+      "field_source": "fact_unified_records.quantity",
+      "filter": "metric_name=daily_sales_quantity",
+      "aggregation": "sum(quantity)",
+      "proxy_logic": "当前以 production_daily 的 daily_sales_quantity 代理当月累计产量"
+    },
+    "production_plan_completion_rate": {
+      "value": 0.4464,
+      "status": "degraded",
+      "field_source": "fact_unified_records.quantity",
+      "filter": "metric_name in (daily_sales_quantity, cement_production_plan)",
+      "aggregation": "sum(actual_quantity)/sum(plan_quantity)",
+      "proxy_logic": "实际值使用代理产量，因此达成率同步为代理口径"
+    }
+  },
+  "sales_summary": {
+    "sales_volume": 2128696.85,
+    "order_volume": 2251346.72,
+    "avg_price": 239.81,
+    "tax_inclusive_price": 239.81,
+    "region_count": 7,
+    "product_count": 5,
+    "plan_completion_rate": 0.9455,
+    "detail_count": 126993
+  },
+  "production_summary": {
+    "production_output": 2128696.85,
+    "production_plan": 4769080.0,
+    "production_plan_completion_rate": 0.4464,
+    "mill_run_rate": 85.28,
+    "kiln_run_rate": 55.3,
+    "capacity_utilization_rate": 70.29,
+    "detail_count": 846
+  },
+  "inventory_summary": {
+    "cement_inventory": 2128.72,
+    "clinker_inventory": 2470.92,
+    "total_inventory": 4599.64,
+    "stock_ratio": 0.4818,
+    "warning_status": "正常",
+    "detail_count": 1116
+  },
+  "warning_summary": {
+    "high_risk_org_count": 1,
+    "medium_risk_org_count": 0
+  },
+  "map_rows": [
+    {
+      "city_name_std": "三明市",
+      "city_code": "350400",
+      "region_key": "350400",
+      "avg_price": 220.27,
+      "sales_volume": 546984.54,
+      "inventory_total": 3042.17,
+      "warning_status": "红色预警",
+      "warning_level": 3
+    },
+    {
+      "city_name_std": "南平市",
+      "city_code": "350700",
+      "region_key": "350700",
+      "avg_price": 232.49,
+      "sales_volume": 523420.53,
+      "inventory_total": 0.0,
+      "warning_status": "正常",
+      "warning_level": 1
+    },
+    {
+      "city_name_std": "厦门/漳州",
+      "city_code": "3502_3506",
+      "region_key": "3502_3506",
+      "avg_price": 228.21,
+      "sales_volume": 357343.47,
+      "inventory_total": 0.0,
+      "warning_status": "正常",
+      "warning_level": 1
+    },
+    {
+      "city_name_std": "宁德市",
+      "city_code": "350900",
+      "region_key": "350900",
+      "avg_price": 218.1,
+      "sales_volume": 328144.47,
+      "inventory_total": 18.32,
+      "warning_status": "正常",
+      "warning_level": 1
+    },
+    {
+      "city_name_std": "泉州市",
+      "city_code": "350500",
+      "region_key": "350500",
+      "avg_price": 225.16,
+      "sales_volume": 1003939.83,
+      "inventory_total": 213.23,
+      "warning_status": "正常",
+      "warning_level": 1
+    },
+    {
+      "city_name_std": "福州市",
+      "city_code": "350100",
+      "region_key": "350100",
+      "avg_price": 261.17,
+      "sales_volume": 1163519.65,
+      "inventory_total": 1325.92,
+      "warning_status": "正常",
+      "warning_level": 1
+    },
+    {
+      "city_name_std": "莆田市",
+      "city_code": "350300",
+      "region_key": "350300",
+      "avg_price": 313.62,
+      "sales_volume": 456691.08,
+      "inventory_total": 0.0,
+      "warning_status": "正常",
+      "warning_level": 1
+    }
+  ],
+  "production_rank_rows": [
+    {
+      "region_name": "三明",
+      "org_name": "安砂建福",
+      "production_output": 699828.51,
+      "actual_record_count": 96.0,
+      "production_plan": 1255440.0,
+      "plan_record_count": 24.0,
+      "mill_run_rate": 90.32,
+      "kiln_run_rate": 96.77,
+      "production_plan_completion_rate": 0.5574,
+      "capacity_utilization_rate": 93.54,
+      "record_count": 120
+    },
+    {
+      "region_name": "南平",
+      "org_name": "福州炼石",
+      "production_output": 474479.271,
+      "actual_record_count": 162.0,
+      "production_plan": 1355760.0,
+      "plan_record_count": 24.0,
+      "mill_run_rate": 0.0,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.35,
+      "capacity_utilization_rate": 0.0,
+      "record_count": 186
+    },
+    {
+      "region_name": "三明",
+      "org_name": "福建永安建福",
+      "production_output": 460569.42,
+      "actual_record_count": 93.0,
+      "production_plan": 1052700.0,
+      "plan_record_count": 24.0,
+      "mill_run_rate": 90.32,
+      "kiln_run_rate": 96.77,
+      "production_plan_completion_rate": 0.4375,
+      "capacity_utilization_rate": 93.54,
+      "record_count": 117
+    },
+    {
+      "region_name": "福炼",
+      "org_name": "福炼",
+      "production_output": 366546.0,
+      "actual_record_count": 93.0,
+      "production_plan": 0.0,
+      "plan_record_count": 0.0,
+      "mill_run_rate": 0.0,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.0,
+      "capacity_utilization_rate": 0.0,
+      "record_count": 93
+    },
+    {
+      "region_name": "泉州",
+      "org_name": "泉州建福",
+      "production_output": 81759.15,
+      "actual_record_count": 93.0,
+      "production_plan": 217500.0,
+      "plan_record_count": 48.0,
+      "mill_run_rate": 93.54666666666667,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.3759,
+      "capacity_utilization_rate": 46.77,
+      "record_count": 141
+    },
+    {
+      "region_name": "泉州",
+      "org_name": "安砂建福",
+      "production_output": 45514.5,
+      "actual_record_count": 93.0,
+      "production_plan": 0.0,
+      "plan_record_count": 0.0,
+      "mill_run_rate": 0.0,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.0,
+      "capacity_utilization_rate": 0.0,
+      "record_count": 93
+    },
+    {
+      "region_name": "宁德",
+      "org_name": "宁德建福",
+      "production_output": 0.0,
+      "actual_record_count": 0.0,
+      "production_plan": 0.0,
+      "plan_record_count": 24.0,
+      "mill_run_rate": 0.0,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.0,
+      "capacity_utilization_rate": 0.0,
+      "record_count": 24
+    },
+    {
+      "region_name": "海峡水泥",
+      "org_name": "海峡水泥",
+      "production_output": 0.0,
+      "actual_record_count": 0.0,
+      "production_plan": 0.0,
+      "plan_record_count": 0.0,
+      "mill_run_rate": 0.0,
+      "kiln_run_rate": 0.0,
+      "production_plan_completion_rate": 0.0,
+      "capacity_utilization_rate": 0.0,
+      "record_count": 0
+    }
+  ],
+  "warning_base_rows": [
+    {
+      "region_name": "三明",
+      "org_name": "安砂建福",
+      "total_inventory": 1909.2049416,
+      "stock_ratio": 1.0,
+      "warning_status": "红色预警"
+    },
+    {
+      "region_name": "福州",
+      "org_name": "福州炼石",
+      "total_inventory": 1325.9152287004667,
+      "stock_ratio": 0.6945,
+      "warning_status": "正常"
+    },
+    {
+      "region_name": "三明",
+      "org_name": "福建永安建福",
+      "total_inventory": 1132.9642668,
+      "stock_ratio": 0.5934,
+      "warning_status": "正常"
+    },
+    {
+      "region_name": "泉州",
+      "org_name": "泉州建福",
+      "total_inventory": 213.234759,
+      "stock_ratio": 0.1117,
+      "warning_status": "正常"
+    },
+    {
+      "region_name": "宁德",
+      "org_name": "宁德建福",
+      "total_inventory": 18.323046,
+      "stock_ratio": 0.0096,
+      "warning_status": "正常"
+    }
+  ],
+  "contracts": {
+    "time_grain": "month",
+    "region_dimension": "region_name",
+    "sales_region_dimension": "raw_region_name",
+    "map_source": "/api/data/gis-mapping",
+    "kpi_source": "/api/data/overview-contract",
+    "production_rank_source": "/api/data/overview-contract",
+    "warning_base_source": "/api/data/overview-contract"
+  }
+}

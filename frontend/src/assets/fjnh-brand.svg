@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">福建能化 福建水泥品牌图</title>
+  <desc id="desc">福建能化集团与福建水泥品牌组合图</desc>
+  <rect width="720" height="180" rx="24" fill="#ffffff"/>
+  <g transform="translate(24 20)">
+    <path d="M56 8c24 0 43 19 43 43 0 9-3 18-8 25L61 118c-2 3-5 4-8 4H8c-4 0-8-4-8-8 0-2 1-4 2-6L33 61C40 46 44 33 47 17c1-5 4-9 9-9z" fill="#d93b35"/>
+    <path d="M108 60c20 0 36 16 36 36 0 24-19 43-43 43H54c-6 0-10-6-7-11l25-39c4-6 10-10 17-10h19z" fill="#33477f"/>
+    <path d="M26 94 56 64h29l19-18 21 21-42 42H52z" fill="#ffffff"/>
+    <path d="M25 101h29l24 18 29-30h19L84 132H55z" fill="#ffffff"/>
+  </g>
+  <g transform="translate(24 142)">
+    <text x="0" y="0" font-size="18" font-weight="700" fill="#111827" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">福建省能化集团</text>
+    <text x="0" y="24" font-size="11" letter-spacing="1.6" fill="#111827" font-family="Arial, sans-serif">FUJIAN ENERGY PETROCHEMICAL</text>
+  </g>
+  <g transform="translate(244 78)">
+    <text x="0" y="0" font-size="64" font-weight="800" fill="#111827" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">福建水泥</text>
+    <text x="0" y="44" font-size="24" font-weight="700" letter-spacing="2.4" fill="#111827" font-family="Arial, sans-serif">FUJIAN CEMENT INC.</text>
+  </g>
+</svg>

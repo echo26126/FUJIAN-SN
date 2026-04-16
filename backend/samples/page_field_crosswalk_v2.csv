@@ -1,0 +1,46 @@
+page,module,field_name,source_table,source_filter,aggregation,status,degrade_rule,notes
+总览,KPI,当月累计销售量,fact_unified_records,metric_name=sales_delivery,"sum(quantity)",ready,,销售数据稳定
+总览,KPI,当年累计销售量,fact_unified_records,metric_name=sales_delivery and year(record_date)=global_year,"sum(quantity)",ready,,当前库仅 2025 年
+总览,KPI,当月销售均价,fact_unified_records,metric_name=sales_delivery,"sum(amount)/sum(quantity)",ready,"amount 缺失时退化 mean(price)",销售数据当前金额完整
+总览,KPI,同比,fact_unified_records,metric_name=sales_delivery and same_month_prev_year,empty,empty_state,当前仅 2025 年数据
+总览,KPI,环比,fact_unified_records,metric_name=sales_delivery and prev_month,empty,empty_state,当前仅 2025-12 单月
+总览,KPI,当前库存,fact_unified_records,metric_name=inventory_balance and latest_date,"sum(quantity)",ready,,需过滤合计行
+总览,KPI,库容风险,fact_unified_records,metric_name=inventory_balance and latest_date,"stock_ratio proxy",degraded,用最大基地库存归一化代理,非真实库容比
+总览,KPI,当月累计产量,fact_unified_records,metric_name=daily_sales_quantity and month(record_date)=global_month,"sum(quantity)",degraded,以销量代理产量,POC 代理口径
+总览,KPI,当月计划达成率,fact_unified_records,metric_name in daily_sales_quantity/cement_production_plan,"actual/plan",degraded,实际值为代理产量,当前可稳定出值
+销售分析,KPI,当月累计销量,fact_unified_records,metric_name=sales_delivery,"sum(quantity)",ready,,可直接上页面
+销售分析,KPI,当月销售收入,fact_unified_records,metric_name=sales_delivery,"sum(amount)",ready,,销售数据金额完整
+销售分析,KPI,当月销售均价,fact_unified_records,metric_name=sales_delivery,"sum(amount)/sum(quantity)",ready,,可直接上页面
+销售分析,KPI,当月计划达成率,fact_unified_records,metric_name in sales_delivery/sales_order_actual,"delivery/order",ready,"订单金额缺失不影响数量达成率",销售订单价格不完整
+销售分析,主图,销量热力图,fact_unified_records,metric_name=sales_delivery and by region_name,"sum(quantity)",ready,,7 个区域稳定
+销售分析,主图,价格热力图,fact_unified_records,metric_name=sales_delivery and by region_name,"sum(amount)/sum(quantity)",ready,,区域均价稳定
+销售分析,辅助图,产品结构,fact_unified_records,metric_name=sales_delivery and by product_name,"sum(quantity),sum(amount)",ready,,5 个标准产品
+销售分析,辅助图,客户类型结构,fact_unified_records,metric_name=sales_delivery and by customer_name,topn_count,degraded,用客户名称代理客户类型,缺标准客户类型字段
+销售分析,L2,型号+规格,fact_unified_records,metric_name=sales_delivery and by product_name,"sum(quantity),sum(amount)",degraded,按 product_name 代理 型号+规格,缺独立规格字段
+销售分析,L3,客户类型,fact_unified_records,metric_name=sales_delivery and by customer_name,"sum(quantity),sum(amount)",degraded,按 customer_name 代理客户类型,281 个客户可展开
+库存分析,KPI,当前水泥库存,fact_unified_records,metric_name=inventory_balance and inventory_category=水泥库存 and latest_date,"sum(quantity)",ready,,可按基地联动
+库存分析,KPI,当前熟料库存,fact_unified_records,metric_name=inventory_balance and inventory_category=熟料库存 and latest_date,"sum(quantity)",ready,,可按基地联动
+库存分析,KPI,当前库容比,fact_unified_records,metric_name=inventory_balance and latest_date,"current/max_base_inventory",degraded,代理库容比,缺真实库容上限
+库存分析,KPI,当前预警标识,fact_unified_records,metric_name=inventory_balance and latest_date,warning_by_stock_ratio,degraded,基于代理库容比判断,可演示
+库存分析,主图,库存趋势日,fact_unified_records,metric_name=inventory_balance and by record_date,"sum(quantity)",ready,,12 月日序列完整
+库存分析,主图,库存趋势月,fact_unified_records,metric_name=inventory_balance and by month(record_date),"sum(quantity)",degraded,当前仅 2025-12 单月,建议默认日趋势
+库存分析,主图,发运情况,fact_unified_records,metric_name=sales_delivery and by org_name,"sum(quantity)",degraded,用发货销量代理发运,无独立发运事实表
+库存分析,明细,各基地库存明细,fact_unified_records,metric_name=inventory_balance and latest_date,"sum(quantity) by org_name+inventory_category",ready,,需过滤合计行
+生产分析,KPI,当月累计产量,fact_unified_records,metric_name=daily_sales_quantity and month(record_date)=global_month,"sum(quantity)",degraded,以日销售量代理产量,非真实生产实际
+生产分析,KPI,当月计划完成率,fact_unified_records,metric_name in daily_sales_quantity/cement_production_plan,"actual/plan",degraded,实际值为代理产量,可展示
+生产分析,KPI,磨机运转率,fact_unified_records,metric_name=mill_run_rate_plan,"avg(quantity)",ready,,计划侧稳定
+生产分析,KPI,窑线运转率,fact_unified_records,metric_name=kiln_run_rate_plan,"avg(quantity)",ready,,计划侧稳定
+生产分析,KPI,异常基地数,fact_unified_records,metric_name in daily_sales_quantity/cement_production_plan/mill_run_rate_plan/kiln_run_rate_plan,rule_count,degraded,规则阈值判定,需过滤缺维基地
+生产分析,主图,产量vs计划,fact_unified_records,metric_name in daily_sales_quantity/cement_production_plan,"sum(quantity) by org_name",degraded,实际值为代理产量,图可落地
+生产分析,主图,设备运行停机,fact_unified_records,metric_name in mill_run_rate_plan/kiln_run_rate_plan,"avg(quantity),100-avg(quantity)",degraded,停机为反推值,无真实停机事件
+生产分析,地图,基地点位,fact_unified_records,metric_name in cement_production_plan/mill_run_rate_plan/kiln_run_rate_plan,org_region_mapping,degraded,需剔除空 org/region 和非基地行,当前存在 1366 条缺维计划数据
+生产分析,明细,基地生产明细,fact_unified_records,metric_name in daily_sales_quantity/cement_production_plan/mill_run_rate_plan/kiln_run_rate_plan,mixed_detail,degraded,需过滤异常 org_name,可以做简化态
+价策分析,KPI,我司当月均价,fact_unified_records,template_type=sales_data and month(record_date)=global_month,"sum(amount)/sum(quantity)",ready,,真实可用
+价策分析,KPI,市场均价,fact_unified_records,template_type=market_price,"avg(price)",demo_only,仅 3 条样例记录,演示级
+价策分析,KPI,竞对均价,fact_unified_records,template_type=competitor_price,"avg(price)",demo_only,仅 3 条样例记录,演示级
+价策分析,KPI,对市场价差,fact_unified_records,sales_data vs market_price,derived_gap,demo_only,样本不足只建议演示,当前仅福州/泉州
+价策分析,KPI,对竞对价差,fact_unified_records,sales_data vs competitor_price,derived_gap,demo_only,样本不足只建议演示,当前仅福州/泉州
+价策分析,主图,三价对比图,fact_unified_records,sales_data+market_price+competitor_price,compare_by_region_product,demo_only,仅福州/泉州 P.O 42.5 可真实画图,其他区域需空态
+价策分析,主图,策略分层图,fact_unified_records,price_gap+sales_volume+inventory,rule_tag,demo_only,基于规则标签,非模型结果
+价策分析,辅助图,区域价差分析,fact_unified_records,by region_name,derived_gap,demo_only,仅 2 区域有效
+价策分析,辅助图,产品价差分析,fact_unified_records,by product_name,derived_gap,demo_only,当前仅 P.O 42.5 有效

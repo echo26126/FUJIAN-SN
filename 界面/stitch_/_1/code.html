@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Price Strategy Intelligence | Fujian Cement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c1c7d2",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "tertiary": "#005b67",
+                        "secondary-container": "#87bcfe",
+                        "secondary": "#24609d",
+                        "inverse-surface": "#1e3148",
+                        "primary-container": "#2b6cb0",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#071c32",
+                        "tertiary-container": "#007584",
+                        "on-tertiary-fixed": "#001f25",
+                        "surface-dim": "#c8dbf9",
+                        "primary": "#005394",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#c1f4ff",
+                        "surface-variant": "#d2e4ff",
+                        "outline": "#727782",
+                        "on-primary-fixed": "#001c38",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed": "#a0efff",
+                        "surface-container-highest": "#d2e4ff",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#a2c9ff",
+                        "on-surface-variant": "#414750",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#071c32",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#a1c9ff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#d2e4ff",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#004881",
+                        "on-secondary-container": "#004b84",
+                        "surface-tint": "#1960a3",
+                        "on-secondary-fixed": "#001c37",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary-fixed-variant": "#004e59",
+                        "on-primary-container": "#e1ecff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#61d6eb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#004880"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .zebra-row:nth-child(even) { background-color: #f8f9ff; }
+        .zebra-row:nth-child(odd) { background-color: #ffffff; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f8f9ff] dark:bg-slate-950 shadow-[4px_0_24px_rgba(7,28,50,0.04)] flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-white" data-icon="factory">factory</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#005394] dark:text-blue-400 font-manrope uppercase leading-none">Fujian Intelligence</h1>
+<p class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Architectural Authority</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span> Overview
+            </a>
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="trending_up">trending_up</span> Sales
+            </a>
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="factory">factory</span> Production
+            </a>
+<!-- Active Navigation State for Price Strategy -->
+<a class="flex items-center px-3 py-2.5 border-l-4 border-[#005394] bg-[#eff4ff] text-[#005394] dark:bg-blue-900/20 dark:text-blue-300 font-manrope text-sm font-semibold tracking-tight" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span> Price Strategy
+            </a>
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="psychology">psychology</span> AI Office
+            </a>
+<a class="flex items-center px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff] transition-colors duration-200 font-manrope text-sm font-semibold tracking-tight rounded" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="database">database</span> Data Management
+            </a>
+</nav>
+<div class="mt-auto px-6 pt-6 border-t border-slate-100">
+<button class="w-full bg-primary text-white py-2.5 rounded-sm font-manrope text-sm font-bold active:opacity-90 active:scale-[0.99] transition-all">
+                New Analysis
+            </button>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-[#005394]/10 flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-8">
+<span class="font-manrope font-bold text-xl text-[#005394]">Operations Cockpit</span>
+<nav class="hidden lg:flex space-x-6">
+<a class="text-slate-400 font-medium hover:text-slate-600 transition-all duration-300" href="#">Yearly</a>
+<a class="text-slate-400 font-medium hover:text-slate-600 transition-all duration-300" href="#">Monthly</a>
+<a class="text-[#005394] border-b-2 border-[#005394] pb-1 transition-all duration-300" href="#">Real-time</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-surface-container-low px-3 py-1.5 rounded">
+<span class="material-symbols-outlined text-slate-400 text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-body" placeholder="Search strategy..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:bg-slate-50 p-1.5 rounded" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:bg-slate-50 p-1.5 rounded" data-icon="settings">settings</span>
+<div class="h-8 w-8 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+<img class="w-full h-full object-cover" data-alt="Professional executive portrait in a corporate suit with neutral studio lighting and clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMAItVWd0oIbSBxhwvT6YdaHHg4WazhoutBGj2AfCLm1uVdS1gJglpjl3oWO9uPu3P_A9mj_XF8fHHI-a8k7fAFFGdm8C-UvIb5X5SDX6IUUqwh5tObtQsNhTXb-GfrYGp6u5CV4Uofg_sKhehzHlb0was8BE4ybeJiXCc0tBI3DNLYIoN593X0R_Eht9A63h93zTW6DtS-7Eok_kTvuRDWiDBP_V5WD2JbbZXcBYCIYijUKqbTZdk1N7GfPH8B8OsnVvmkmtvKVn2"/>
+</div>
+</div>
+<button class="bg-primary text-white px-4 py-1.5 rounded-sm font-manrope text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span> Strategy Export
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 p-8 min-h-screen">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Intelligence Division</p>
+<h2 class="text-3xl font-headline font-extrabold text-on-surface tracking-tight">Price Strategy Analysis</h2>
+</div>
+<div class="flex gap-2">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 bg-white text-primary font-bold text-xs rounded-md shadow-sm">Current Region</button>
+<button class="px-4 py-1.5 text-slate-500 font-bold text-xs">All Fujian</button>
+</div>
+</div>
+</div>
+<!-- 1. KPI Row (Tonal Precision - Surface Hierarchy) -->
+<div class="grid grid-cols-5 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)] border-l-4 border-primary">
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-tighter mb-2">Our Price (AVG)</p>
+<h3 class="text-3xl font-headline font-black text-primary">¥482.50</h3>
+<div class="flex items-center gap-1 mt-2 text-error text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_drop_down">arrow_drop_down</span> 1.2% vs LW
+                </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-tighter mb-2">Market Price</p>
+<h3 class="text-3xl font-headline font-black text-on-surface">¥478.20</h3>
+<div class="flex items-center gap-1 mt-2 text-tertiary text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_drop_up">arrow_drop_up</span> 0.5% vs LW
+                </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-tighter mb-2">Competitor Price</p>
+<h3 class="text-3xl font-headline font-black text-on-surface">¥469.00</h3>
+<div class="flex items-center gap-1 mt-2 text-tertiary text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_flat">trending_flat</span> Stable
+                </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-tighter mb-2">Gap to Market</p>
+<h3 class="text-3xl font-headline font-black text-tertiary">+¥4.30</h3>
+<p class="text-[10px] text-slate-400 mt-2 font-medium">Premium Positioning</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<p class="font-label text-[10px] text-slate-500 font-bold uppercase tracking-tighter mb-2">Gap to Competitor</p>
+<h3 class="text-3xl font-headline font-black text-error">+¥13.50</h3>
+<p class="text-[10px] text-error mt-2 font-bold">Action Required</p>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- 2. Main Visual: Three-Price Comparison Chart (Editorial Data Hierarchy) -->
+<div class="col-span-8 bg-surface-container-lowest p-8 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h4 class="text-lg font-headline font-extrabold text-on-surface">Price Evolution Trend</h4>
+<p class="text-xs text-slate-400 font-medium">90-Day Comparative Velocity Analysis</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Fujian Cement</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-slate-300 rounded-full"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Market</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-tertiary rounded-full"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Top Competitor</span>
+</div>
+</div>
+</div>
+<div class="h-80 relative flex items-end justify-between px-2">
+<!-- Chart Simulation -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-slate-100 w-full h-0"></div>
+<div class="border-t border-slate-100 w-full h-0"></div>
+<div class="border-t border-slate-100 w-full h-0"></div>
+<div class="border-t border-slate-100 w-full h-0"></div>
+<div class="border-t border-slate-200 w-full h-0"></div>
+</div>
+<!-- Simplified Visual Representation of Area/Line Chart -->
+<div class="w-full h-full relative z-10 overflow-hidden pt-10">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<path d="M0,120 Q100,100 200,110 T400,90 T600,105 T800,80" fill="none" stroke="#005394" stroke-width="3"></path>
+<path d="M0,130 Q100,125 200,135 T400,120 T600,130 T800,115" fill="none" stroke="#cbd5e1" stroke-width="2"></path>
+<path d="M0,145 Q100,140 200,155 T400,145 T600,150 T800,135" fill="none" stroke="#005b67" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Area Shade -->
+<path d="M0,120 Q100,100 200,110 T400,90 T600,105 T800,80 V200 H0 Z" fill="url(#primaryGradient)" opacity="0.1"></path>
+<defs>
+<lineargradient id="primaryGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#005394"></stop>
+<stop offset="100%" stop-color="#ffffff"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2 font-label text-[10px] text-slate-400 font-bold uppercase">
+<span>Oct 01</span>
+<span>Oct 15</span>
+<span>Nov 01</span>
+<span>Nov 15</span>
+<span>Dec 01</span>
+<span>Dec 15</span>
+<span>Today</span>
+</div>
+</div>
+<!-- 4. AI Insight Card (Observation-Judgment-Action) -->
+<div class="col-span-4 space-y-6">
+<div class="bg-surface-container-highest p-8 rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary" data-icon="psychology">psychology</span>
+<h4 class="text-sm font-headline font-black text-tertiary uppercase tracking-wider">AI Strategic Verdict</h4>
+</div>
+<div class="space-y-8">
+<section>
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-black text-secondary-container bg-secondary px-2 py-0.5 rounded">OBSERVATION</span>
+</div>
+<p class="text-sm font-body text-on-surface leading-relaxed font-medium">Price gap with 'Anhui Conch' has widened beyond the 3% threshold for 8 consecutive days in the Quanzhou sector.</p>
+</section>
+<section>
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-black text-tertiary-container bg-tertiary-fixed px-2 py-0.5 rounded">JUDGMENT</span>
+</div>
+<p class="text-sm font-body text-on-surface leading-relaxed font-medium">Risk of volume attrition: Projected 12.5k tons loss in B2B accounts if parity is not restored by weekend.</p>
+</section>
+<section>
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-black text-on-primary-container bg-primary-container px-2 py-0.5 rounded">ACTION</span>
+</div>
+<div class="p-3 bg-white border-l-2 border-primary">
+<p class="text-xs font-bold text-primary mb-1">Execute: Strategic Realignment</p>
+<p class="text-[11px] text-slate-600 italic">Adjust Quanzhou Depot price to ¥475.00 for top-tier distributors immediately.</p>
+</div>
+</section>
+<section class="pt-4 border-t border-slate-200">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Risk Alert: Logistics Surcharge Variance High</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- 3. Strategy Section: Bento Grid Style -->
+<div class="col-span-12 grid grid-cols-12 gap-8">
+<!-- Strategy Tiering (Bubble/Scatter Simulation) -->
+<div class="col-span-7 bg-surface-container-lowest p-8 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="text-md font-headline font-extrabold text-on-surface">Product Strategy Tiering</h4>
+<p class="text-[10px] text-slate-400 font-bold uppercase">Volume vs Margin Performance</p>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="info">info</span>
+</div>
+<div class="h-64 border-l-2 border-b-2 border-slate-100 relative">
+<div class="absolute bottom-4 right-4 text-[10px] font-bold text-slate-400">Volume →</div>
+<div class="absolute top-4 left-4 text-[10px] font-bold text-slate-400 rotate-90 origin-left">Margin →</div>
+<!-- Simulated Bubbles -->
+<div class="absolute top-1/4 left-3/4 w-16 h-16 bg-primary/20 border border-primary flex items-center justify-center rounded-full">
+<span class="text-[10px] font-black text-primary">PO 42.5</span>
+</div>
+<div class="absolute top-2/3 left-1/4 w-20 h-20 bg-tertiary/20 border border-tertiary flex items-center justify-center rounded-full">
+<span class="text-[10px] font-black text-tertiary">PC 32.5</span>
+</div>
+<div class="absolute top-1/3 left-1/3 w-12 h-12 bg-slate-100 border border-slate-300 flex items-center justify-center rounded-full">
+<span class="text-[10px] font-black text-slate-500">Specials</span>
+</div>
+<div class="absolute top-1/2 left-1/2 w-8 h-8 bg-error/10 border border-error flex items-center justify-center rounded-full">
+<span class="text-[10px] font-black text-error">Low-G</span>
+</div>
+</div>
+</div>
+<!-- Regional Price Gaps (Bar Charts) -->
+<div class="col-span-5 bg-surface-container-lowest p-8 rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)]">
+<h4 class="text-md font-headline font-extrabold text-on-surface mb-6">Regional Positioning Gap</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-on-surface">Fuzhou Core</span>
+<span class="text-[10px] font-bold text-tertiary">+2.1% (In Target)</span>
+</div>
+<div class="h-2 bg-surface-container-low w-full rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[82%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-on-surface">Xiamen Metropolitan</span>
+<span class="text-[10px] font-bold text-primary">+0.8% (Competitive)</span>
+</div>
+<div class="h-2 bg-surface-container-low w-full rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-on-surface">Quanzhou Sector</span>
+<span class="text-[10px] font-bold text-error">+4.2% (Exposure Risk)</span>
+</div>
+<div class="h-2 bg-surface-container-low w-full rounded-full overflow-hidden">
+<div class="h-full bg-error w-[95%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-on-surface">Zhangzhou North</span>
+<span class="text-[10px] font-bold text-slate-500">-1.2% (Growth Aggressive)</span>
+</div>
+<div class="h-2 bg-surface-container-low w-full rounded-full overflow-hidden">
+<div class="h-full bg-slate-400 w-[60%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100">
+<button class="w-full flex items-center justify-center gap-2 py-2 text-xs font-bold text-slate-500 hover:text-primary transition-all">
+                            View All Regional Metadata <span class="material-symbols-outlined text-sm" data-icon="east">east</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detailed Analysis Table (Data Tables Section) -->
+<div class="col-span-12 bg-surface-container-lowest rounded-lg shadow-[8px_8px_40px_rgba(7,28,50,0.04)] overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center">
+<h4 class="text-md font-headline font-extrabold text-on-surface">Strategy Execution Log</h4>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-[10px] font-bold text-slate-500 rounded">Export PDF</span>
+<span class="px-3 py-1 bg-surface-container-low text-[10px] font-bold text-slate-500 rounded">Filter: 24h</span>
+</div>
+</div>
+<table class="w-full text-left font-body">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Event Time</th>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Region / Terminal</th>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Product Code</th>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter text-right">Adjustment</th>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter text-right">New Price</th>
+<th class="px-6 py-4 font-label text-[10px] font-bold text-slate-500 uppercase tracking-tighter text-center">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="zebra-row">
+<td class="px-6 py-4 text-xs font-medium text-slate-400">Dec 20, 09:12</td>
+<td class="px-6 py-4 text-xs font-bold text-on-surface">Quanzhou Terminal A</td>
+<td class="px-6 py-4 text-xs text-slate-600">PO 42.5 Bulk</td>
+<td class="px-6 py-4 text-xs text-right font-bold text-error">-¥8.00</td>
+<td class="px-6 py-4 text-xs text-right font-black">¥472.00</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-primary-container/10 text-primary text-[9px] font-black px-2 py-0.5 rounded uppercase">Executed</span>
+</td>
+</tr>
+<tr class="zebra-row">
+<td class="px-6 py-4 text-xs font-medium text-slate-400">Dec 20, 08:45</td>
+<td class="px-6 py-4 text-xs font-bold text-on-surface">Fuzhou Warehouse</td>
+<td class="px-6 py-4 text-xs text-slate-600">PC 32.5 Bagged</td>
+<td class="px-6 py-4 text-xs text-right font-bold text-tertiary">+¥2.50</td>
+<td class="px-6 py-4 text-xs text-right font-black">¥432.50</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-tertiary-container/10 text-tertiary text-[9px] font-black px-2 py-0.5 rounded uppercase">Scheduled</span>
+</td>
+</tr>
+<tr class="zebra-row">
+<td class="px-6 py-4 text-xs font-medium text-slate-400">Dec 19, 17:30</td>
+<td class="px-6 py-4 text-xs font-bold text-on-surface">Xiamen Depot 2</td>
+<td class="px-6 py-4 text-xs text-slate-600">PO 42.5 Bulk</td>
+<td class="px-6 py-4 text-xs text-right font-bold text-slate-400">±¥0.00</td>
+<td class="px-6 py-4 text-xs text-right font-black">¥485.00</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-slate-100 text-slate-500 text-[9px] font-black px-2 py-0.5 rounded uppercase">Audited</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- FAB Suppression: Not rendering FAB as this is a focused analytical dashboard -->
+</body></html>

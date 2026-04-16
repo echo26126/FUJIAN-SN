@@ -1,0 +1,49 @@
+{
+  "tab": "sales",
+  "time_grain": "month",
+  "drill_level": "L2",
+  "period": "2025-12",
+  "summary": {
+    "sales_volume": 20709.0,
+    "order_volume": 21622.0,
+    "avg_price": 227.41,
+    "plan_completion_rate": 0.9578
+  },
+  "metrics": [
+    {
+      "region_name": "福州",
+      "org_name": "福州炼石",
+      "quantity_total": 6789.42,
+      "avg_price": 232.37
+    },
+    {
+      "region_name": "三明",
+      "org_name": "福建永安建福",
+      "quantity_total": 5931.74,
+      "avg_price": 222.31
+    }
+  ],
+  "detail_sample": [
+    {
+      "record_date": "2025-12-31",
+      "metric_name": "sales_order_actual",
+      "org_name": "安砂建福",
+      "region_name": "福州",
+      "product_name": "P.O 52.5",
+      "quantity": 40.88,
+      "price": 218.27,
+      "amount": 8922.81
+    }
+  ],
+  "required_context_fields": [
+    "tab",
+    "time_grain",
+    "drill_level",
+    "region_name",
+    "org_name",
+    "product_name",
+    "metric_name",
+    "summary",
+    "detail_sample"
+  ]
+}

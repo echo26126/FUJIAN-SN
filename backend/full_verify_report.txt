@@ -1,0 +1,7 @@
+12月销售数据.xls|sales_data|20709|
+12月销售订单数据.xls|sales_order|21622|
+福建水泥2025年12月生产日报表.xlsx|production_daily|706|存在隐藏 sheet 和合并单元格，库存部分依赖行位置信息解析。
+福建水泥2025年生产运营.xlsx|operations_plan|3336|
+SUMMARY_ROWS=3
+DETAILS_TOTAL=46373
+DASHBOARD_ROWS=7

@@ -1,0 +1,77 @@
+{
+  "minimum_join_key": [
+    "record_date",
+    "region_name",
+    "product_name"
+  ],
+  "required_fields": [
+    "record_date",
+    "region_name",
+    "product_name",
+    "price",
+    "price_type",
+    "data_source"
+  ],
+  "price_types": [
+    "internal_price",
+    "market_price",
+    "competitor_price"
+  ],
+  "field_definitions": [
+    {
+      "field": "record_date",
+      "description": "业务日期，日粒度",
+      "example": "2026-04-08"
+    },
+    {
+      "field": "region_name",
+      "description": "标准化区域名称",
+      "example": "福州"
+    },
+    {
+      "field": "product_name",
+      "description": "标准化产品名称",
+      "example": "P.O 42.5"
+    },
+    {
+      "field": "price_type",
+      "description": "价格类型",
+      "example": "market_price"
+    },
+    {
+      "field": "price",
+      "description": "价格值，元/吨",
+      "example": 298.5
+    },
+    {
+      "field": "competitor_name",
+      "description": "竞对名称，非竞对记录可为空",
+      "example": "某区域竞品A"
+    },
+    {
+      "field": "price_caliber",
+      "description": "价格口径说明",
+      "example": "区域市场主流成交参考价"
+    },
+    {
+      "field": "data_source",
+      "description": "数据来源说明",
+      "example": "业务经理采集"
+    },
+    {
+      "field": "remark",
+      "description": "备注及异常说明",
+      "example": "项目特价，含运费"
+    }
+  ],
+  "derived_metrics": [
+    {
+      "field": "vs_market_gap",
+      "formula": "internal_price - market_price"
+    },
+    {
+      "field": "vs_competitor_gap",
+      "formula": "internal_price - competitor_price"
+    }
+  ]
+}

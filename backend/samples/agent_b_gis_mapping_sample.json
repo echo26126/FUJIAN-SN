@@ -1,0 +1,38 @@
+{
+  "grain": "month",
+  "global_year": 2025,
+  "global_month": 12,
+  "period": "2025-12",
+  "regions": [
+    {
+      "city_name_std": "福州市",
+      "city_code": "350100",
+      "region_key": "350100",
+      "avg_price": 232.37,
+      "sales_volume": 6789.42,
+      "inventory_total": 371.84,
+      "warning_status": "红色预警",
+      "warning_level": 3
+    },
+    {
+      "city_name_std": "三明市",
+      "city_code": "350400",
+      "region_key": "350400",
+      "avg_price": 222.31,
+      "sales_volume": 5931.74,
+      "inventory_total": 438.15,
+      "warning_status": "红色预警",
+      "warning_level": 3
+    },
+    {
+      "city_name_std": "泉州市",
+      "city_code": "350500",
+      "region_key": "350500",
+      "avg_price": 210.86,
+      "sales_volume": 4021.35,
+      "inventory_total": 286.2,
+      "warning_status": "黄色预警",
+      "warning_level": 2
+    }
+  ]
+}

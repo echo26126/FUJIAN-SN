@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c1c7d2",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "tertiary": "#005b67",
+                    "secondary-container": "#87bcfe",
+                    "secondary": "#24609d",
+                    "inverse-surface": "#1e3148",
+                    "primary-container": "#2b6cb0",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface": "#071c32",
+                    "tertiary-container": "#007584",
+                    "on-tertiary-fixed": "#001f25",
+                    "surface-dim": "#c8dbf9",
+                    "primary": "#005394",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#c1f4ff",
+                    "surface-variant": "#d2e4ff",
+                    "outline": "#727782",
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed": "#a0efff",
+                    "surface-container-highest": "#d2e4ff",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#a2c9ff",
+                    "on-surface-variant": "#414750",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#071c32",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#a1c9ff",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#d2e4ff",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#004881",
+                    "on-secondary-container": "#004b84",
+                    "surface-tint": "#1960a3",
+                    "on-secondary-fixed": "#001c37",
+                    "primary-fixed": "#d3e4ff",
+                    "on-tertiary-fixed-variant": "#004e59",
+                    "on-primary-container": "#e1ecff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#61d6eb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#004880"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f8f9ff] text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f8f9ff] dark:bg-slate-950 shadow-[4px_0_24px_rgba(7,28,50,0.04)] flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-[#005394] flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-white text-sm" data-icon="factory">factory</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#005394] dark:text-blue-400 font-manrope uppercase leading-tight">Fujian Intelligence</h1>
+<p class="text-[10px] font-manrope font-semibold tracking-tight text-slate-500 uppercase">Architectural Authority</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="factory">factory</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Production</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Price Strategy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 border-l-4 border-[#005394] bg-[#eff4ff] text-[#005394] dark:bg-blue-900/20 dark:text-blue-300" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">AI Office</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-sm transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-[#005394] hover:bg-[#eff4ff]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="database">database</span>
+<span class="font-manrope text-sm font-semibold tracking-tight">Data Management</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-[#005394] text-white py-3 rounded-sm font-manrope font-bold text-xs flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.99]">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Analysis
+            </button>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 backdrop-blur-md border-b border-[#005394]/10 flex justify-between items-center px-8">
+<div class="flex items-center gap-6">
+<h2 class="font-manrope font-bold text-xl text-[#005394]">Operations Cockpit</h2>
+<nav class="hidden md:flex items-center gap-6 h-16">
+<a class="text-slate-400 font-medium hover:text-slate-600 transition-all h-full flex items-center" href="#">Yearly</a>
+<a class="text-slate-400 font-medium hover:text-slate-600 transition-all h-full flex items-center" href="#">Monthly</a>
+<a class="text-slate-400 font-medium hover:text-slate-600 transition-all h-full flex items-center" href="#">Real-time</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-slate-100 rounded px-3 py-1.5 w-64 group focus-within:ring-1 focus-within:ring-[#005394]/30 transition-all">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400 font-body" placeholder="Global search..." type="text"/>
+</div>
+<div class="flex items-center gap-4 border-l border-slate-200 pl-6">
+<button class="text-slate-400 hover:text-[#005394] transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-slate-400 hover:text-[#005394] transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="text-slate-400 hover:text-[#005394] transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
+<div class="flex items-center gap-2 ml-2">
+<img alt="Executive User Profile" class="w-8 h-8 rounded-full border border-slate-200 object-cover" data-alt="professional portrait of executive manager in a dark suit with a focused and intelligent expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1eDvQzqQxthx2NgwDkGm2IqF1CTNe5-sUDnren6hqTC509HCp6ki_5ZBg3wWTTAFuzuYroPQF9fR7OodAADW1n4Kuv8P3wElDcfHNc5xzCz_CUyZmbCSHUIJaI_pI5Eyo1ae-Ep1oqXbewCW0JW-r0w5XSkKHHSDYs8eTTOSRVgdnefGhGm4lBAGwwpBNzSlswVNjp-b6sJH6-MBn6U7bSWcl5c6NRuLrXXheefTCLM6ivYF4BRmUu_ukKibzws2pbgBCHLrJRb1s"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-8 max-w-[1440px] mx-auto">
+<!-- AI Office Hero Section -->
+<section class="mb-10">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="label-md font-body text-[10px] font-bold uppercase tracking-widest text-slate-400">Collaborative Workspace</span>
+<h1 class="text-4xl font-black text-[#071c32] mt-1 headline-sm">AI Office</h1>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-bold font-manrope text-slate-500 hover:bg-slate-100 transition-all rounded-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+                            Past Queries
+                        </button>
+<button class="px-4 py-2 text-xs font-bold font-manrope bg-[#005b67] text-white rounded-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            Strategy Export
+                        </button>
+</div>
+</div>
+<!-- Central Intelligent Query Bar -->
+<div class="bg-white p-2 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#005394]/5 flex items-center gap-4">
+<div class="flex-1 relative flex items-center bg-slate-50 rounded px-6 py-4">
+<span class="material-symbols-outlined text-[#005b67] mr-4" data-icon="psychology">psychology</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-lg font-body placeholder:text-slate-300" placeholder="Ask about cement price trajectories, inventory risks, or production yields..." type="text"/>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4 ml-4">
+<span class="text-[10px] font-bold text-slate-400 bg-slate-200 px-1.5 py-0.5 rounded-sm">CTRL + K</span>
+</div>
+</div>
+<button class="bg-[#005394] text-white px-8 h-[60px] font-bold font-manrope flex items-center gap-2 hover:bg-[#24609d] transition-all">
+                        Execute Analysis
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Categorical Quick Actions -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<button class="group p-6 bg-white hover:bg-surface-container-low transition-all text-left flex flex-col items-start gap-4 shadow-sm">
+<div class="w-10 h-10 rounded-sm bg-[#eff4ff] flex items-center justify-center group-hover:bg-[#005394] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<h3 class="font-manrope font-bold text-sm text-[#071c32]">Sales Inquiries</h3>
+<p class="text-xs text-slate-500 mt-1">Analyze revenue leaks &amp; regional demand.</p>
+</div>
+</button>
+<button class="group p-6 bg-white hover:bg-surface-container-low transition-all text-left flex flex-col items-start gap-4 shadow-sm">
+<div class="w-10 h-10 rounded-sm bg-[#eff4ff] flex items-center justify-center group-hover:bg-[#005394] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<h3 class="font-manrope font-bold text-sm text-[#071c32]">Inventory Optimization</h3>
+<p class="text-xs text-slate-500 mt-1">Stock level alerts &amp; supply chain paths.</p>
+</div>
+</button>
+<button class="group p-6 bg-white hover:bg-surface-container-low transition-all text-left flex flex-col items-start gap-4 shadow-sm">
+<div class="w-10 h-10 rounded-sm bg-[#eff4ff] flex items-center justify-center group-hover:bg-[#005394] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div>
+<h3 class="font-manrope font-bold text-sm text-[#071c32]">Price Strategy</h3>
+<p class="text-xs text-slate-500 mt-1">Simulate margin impacts &amp; price floors.</p>
+</div>
+</button>
+<button class="group p-6 bg-white hover:bg-surface-container-low transition-all text-left flex flex-col items-start gap-4 shadow-sm border-l-2 border-[#005b67]/20">
+<div class="w-10 h-10 rounded-sm bg-[#eff4ff] flex items-center justify-center group-hover:bg-[#005b67] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-manrope font-bold text-sm text-[#071c32]">Production Anomalies</h3>
+<p class="text-xs text-slate-500 mt-1">Detect clinker kiln inefficiencies early.</p>
+</div>
+</button>
+</section>
+<!-- Main Insights Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Analysis Center -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- AI Insight Card: Regional Price Pressure -->
+<div class="bg-white shadow-[0_4px_24px_rgba(7,28,50,0.02)] p-8">
+<div class="flex items-start justify-between mb-10">
+<div class="flex gap-4">
+<div class="w-1 bg-[#005394] h-12"></div>
+<div>
+<h3 class="headline-sm text-xl font-bold">Analysis: South Fujian Price Erosion</h3>
+<p class="text-xs text-slate-400 font-body uppercase tracking-wider font-bold">Generated 4m ago • Market Intelligence</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-100 transition-all rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="share">share</span></button>
+<button class="p-2 hover:bg-slate-100 transition-all rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="download">download</span></button>
+<button class="p-2 hover:bg-slate-100 transition-all rounded text-slate-400"><span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<div class="space-y-10 font-body">
+<!-- Observation -->
+<div class="flex gap-8">
+<div class="w-32 flex-shrink-0">
+<span class="text-[10px] font-bold text-[#24609d] uppercase tracking-widest bg-[#eff4ff] px-2 py-1">Observation</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-700 leading-relaxed">Competitive price matching in Quanzhou region has led to a <span class="font-bold text-[#ba1a1a]">4.2% margin contraction</span> in the last 14 days. Current local inventory is 12% above seasonal norms due to logistical delays at Port A.</p>
+</div>
+</div>
+<!-- Judgment -->
+<div class="flex gap-8">
+<div class="w-32 flex-shrink-0">
+<span class="text-[10px] font-bold text-[#005b67] uppercase tracking-widest bg-[#e0f7f9] px-2 py-1">Judgment</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-700 leading-relaxed italic">High Risk of Price War. Maintaining current matching levels will result in a projected monthly revenue loss of ¥1.2M. The congestion at Port A is non-structural and will resolve within 72 hours, freeing up storage.</p>
+</div>
+</div>
+<!-- Action -->
+<div class="flex gap-8">
+<div class="w-32 flex-shrink-0">
+<span class="text-[10px] font-bold text-[#005394] uppercase tracking-widest bg-[#d3e4ff] px-2 py-1">Action</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-700 font-semibold mb-4 underline decoration-[#005394] decoration-2 underline-offset-4">Implement Strategic Floor Price immediately.</p>
+<ul class="space-y-3">
+<li class="flex items-start gap-3 text-sm text-slate-600">
+<span class="material-symbols-outlined text-[#005394] text-xs mt-1" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Adjust PO-32.5 pricing to ¥340/ton minimum.
+                                        </li>
+<li class="flex items-start gap-3 text-sm text-slate-600">
+<span class="material-symbols-outlined text-[#005394] text-xs mt-1" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Redirect 4,000 tons of pending clinker to Zhangzhou facility to alleviate storage.
+                                        </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-6 border-t border-slate-100 flex items-center justify-between">
+<div class="flex gap-4">
+<a class="text-xs font-bold text-[#005394] flex items-center gap-1 hover:underline" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+                                    View Price Strategy Page
+                                </a>
+<a class="text-xs font-bold text-[#005394] flex items-center gap-1 hover:underline" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+                                    Inventory Details
+                                </a>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-tight">Was this insight helpful?</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-slate-200 flex items-center justify-center hover:bg-slate-50"><span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span></button>
+<button class="w-8 h-8 rounded border border-slate-200 flex items-center justify-center hover:bg-slate-50"><span class="material-symbols-outlined text-sm" data-icon="thumb_down">thumb_down</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Production Alert Card -->
+<div class="bg-white p-8 shadow-sm border-l-4 border-[#ba1a1a]">
+<div class="flex justify-between items-start">
+<div class="flex gap-4 items-center mb-4">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<h3 class="font-manrope font-extrabold text-lg">Kiln Efficiency Anomaly Detected</h3>
+<p class="text-xs text-slate-500 font-medium">Production Facility #4 • Sensor Data Deviation</p>
+</div>
+</div>
+<span class="bg-[#ba1a1a] text-white text-[10px] font-black px-2 py-1">CRITICAL</span>
+</div>
+<p class="text-sm text-slate-600 mt-4 leading-relaxed">Kiln #4 thermal sensor data indicates a 15% increase in energy consumption per ton of clinker over the last 6 hours without a corresponding increase in output. Potential refractory lining degradation detected.</p>
+<div class="mt-6 flex gap-3">
+<button class="bg-[#ba1a1a] text-white px-4 py-2 text-xs font-bold font-manrope">Initiate Diagnostic</button>
+<button class="border border-slate-200 px-4 py-2 text-xs font-bold font-manrope hover:bg-slate-50">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Strategic Context Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Strategy Summary Card -->
+<div class="bg-surface-container-highest p-6 rounded-sm">
+<h4 class="font-manrope font-extrabold text-xs text-[#005394] uppercase tracking-widest mb-6">Strategy Context</h4>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-600 font-medium">Current Goal</span>
+<span class="text-xs font-bold text-[#071c32]">Margin Preservation</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-600 font-medium">Market Sentiment</span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-xs font-bold text-[#071c32]">Cautious</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-600 font-medium">AI Confidence</span>
+<span class="text-xs font-bold text-[#005b67]">94% Accurate</span>
+</div>
+</div>
+</div>
+<!-- AI Collaboration History -->
+<div class="bg-white p-6 shadow-sm">
+<h4 class="font-manrope font-extrabold text-xs text-slate-400 uppercase tracking-widest mb-6">Recent Collaborations</h4>
+<div class="space-y-6">
+<div class="group cursor-pointer">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-[#005394] transition-colors" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<div>
+<p class="text-xs font-bold text-[#071c32] group-hover:text-[#005394] transition-colors">Fuel Cost Impact 2024</p>
+<p class="text-[10px] text-slate-400 mt-1">Simulated impact of coal price hike on production overhead.</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-[#005394] transition-colors" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<div>
+<p class="text-xs font-bold text-[#071c32] group-hover:text-[#005394] transition-colors">Coastal Market Expansion</p>
+<p class="text-[10px] text-slate-400 mt-1">Recommended logistics hubs for Xiamen satellite market.</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-[#005394] transition-colors" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<div>
+<p class="text-xs font-bold text-[#071c32] group-hover:text-[#005394] transition-colors">Inventory Liquidation Phase 2</p>
+<p class="text-[10px] text-slate-400 mt-1">Optimized pricing for old-batch low-grade cement.</p>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border border-slate-100 text-[10px] font-black uppercase text-slate-400 hover:bg-slate-50 transition-all">Show All Archive</button>
+</div>
+<!-- Market Pulse Micro-Chart (Visual Anchor) -->
+<div class="bg-white p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-5 translate-x-8 -translate-y-8">
+<span class="material-symbols-outlined text-[128px]" data-icon="monitoring">monitoring</span>
+</div>
+<h4 class="font-manrope font-extrabold text-xs text-slate-400 uppercase tracking-widest mb-4">Strategic Pulse</h4>
+<div class="flex items-end gap-1 h-12 mb-4">
+<div class="bg-[#eff4ff] w-2 h-1/2"></div>
+<div class="bg-[#eff4ff] w-2 h-2/3"></div>
+<div class="bg-[#eff4ff] w-2 h-1/3"></div>
+<div class="bg-[#eff4ff] w-2 h-full"></div>
+<div class="bg-[#eff4ff] w-2 h-3/4"></div>
+<div class="bg-[#005394] w-2 h-5/6"></div>
+<div class="bg-[#005394] w-2 h-full"></div>
+</div>
+<p class="text-xs font-bold text-[#071c32]">Stability Index: High</p>
+<p class="text-[10px] text-slate-400 mt-1">Strategy alignment score 98%</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Suggestion Overlay (Floating) -->
+<div class="fixed bottom-8 right-8 flex flex-col items-end gap-4 z-50">
+<div class="bg-white p-4 shadow-xl border border-[#005b67]/20 rounded-lg max-w-xs animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[#005b67] text-sm" data-icon="lightbulb">lightbulb</span>
+<span class="text-[10px] font-black uppercase text-[#005b67] tracking-tighter">AI Proactive Tip</span>
+</div>
+<p class="text-xs text-slate-700 leading-tight">I've noticed a recurring demand spike in Fuzhou every Thursday. Would you like to optimize the transit schedule for this route?</p>
+<div class="mt-4 flex gap-2">
+<button class="bg-[#005b67] text-white text-[10px] px-3 py-1.5 font-bold uppercase tracking-tight">Explore Plan</button>
+<button class="text-slate-400 text-[10px] px-3 py-1.5 font-bold uppercase tracking-tight hover:bg-slate-50 transition-all">Not now</button>
+</div>
+</div>
+<button class="w-14 h-14 bg-[#005394] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform" data-icon="support_agent">support_agent</span>
+</button>
+</div>
+</body></html>

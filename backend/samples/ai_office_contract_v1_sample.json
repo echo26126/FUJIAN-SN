@@ -1,0 +1,65 @@
+{
+  "contract_version": "v1",
+  "grain": "month",
+  "period": "2025-12",
+  "current_issues": [
+    {
+      "issue_id": "ISSUE-2025-12-I01",
+      "title": "库存风险上升",
+      "summary": "当前库存风险指数为 0.8123，高风险基地数 1。",
+      "severity": "high",
+      "source_agents": ["库存", "销售", "价策"],
+      "next_action": "优先推进高风险基地去化，并同步评估价格动作节奏。",
+      "linked_page": "inventory",
+      "status": "open",
+      "source_metric": "inventory_balance"
+    }
+  ],
+  "lead_issue": "ISSUE-2025-12-I01",
+  "supporting_issues": [],
+  "agent_workspace": [
+    {
+      "agent_name": "库存",
+      "agent_role": "监测库存风险与去化节奏",
+      "status": "critical",
+      "current_finding": "当前库存风险指数为 0.8123，高风险基地数 1。",
+      "current_judgment": "库存判断当前重点为“库存风险上升”，需按优先级推进。",
+      "next_action": "优先推进高风险基地去化，并同步评估价格动作节奏。",
+      "linked_page": "inventory",
+      "priority_rank": 1,
+      "is_primary": true
+    }
+  ],
+  "agent_timeline": [
+    {
+      "event_id": "TL-ISSUE-2025-12-I01-01",
+      "event_time": "2025-12-01 09:07:00",
+      "agent_name": "库存",
+      "event_type": "issue_detected",
+      "summary": "当前库存风险指数为 0.8123，高风险基地数 1。",
+      "related_issue_id": "ISSUE-2025-12-I01"
+    }
+  ],
+  "judgment_chain": [
+    {
+      "chain_id": "CHAIN-ISSUE-2025-12-I01-01",
+      "issue_id": "ISSUE-2025-12-I01",
+      "step_order": 1,
+      "source_agent": "库存",
+      "input_summary": "当前库存风险指数为 0.8123，高风险基地数 1。",
+      "judgment_summary": "库存判断当前重点为“库存风险上升”，需按优先级推进。",
+      "action_summary": "优先推进高风险基地去化，并同步评估价格动作节奏。"
+    }
+  ],
+  "event_records": [
+    {
+      "record_id": "REC-ISSUE-2025-12-I01-01",
+      "record_time": "2025-12-01 10:11:00",
+      "title": "库存风险上升",
+      "description": "当前库存风险指数为 0.8123，高风险基地数 1。",
+      "severity": "high",
+      "related_agents": ["库存", "销售", "价策"],
+      "related_issue_id": "ISSUE-2025-12-I01"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "source_filename": "12月销售数据.xls",
+    "template_type": "sales_data",
+    "template_name": "12月销售数据.xls",
+    "stability": "稳定",
+    "risk_level": "低",
+    "record_count": 20709
+  },
+  {
+    "source_filename": "12月销售订单数据.xls",
+    "template_type": "sales_order",
+    "template_name": "12月销售订单数据.xls",
+    "stability": "稳定",
+    "risk_level": "低",
+    "record_count": 21622
+  },
+  {
+    "source_filename": "福建水泥2025年12月生产日报表.xlsx",
+    "template_type": "production_daily",
+    "template_name": "福建水泥2025年12月生产日报表.xlsx",
+    "stability": "有风险",
+    "risk_level": "中",
+    "record_count": 706,
+    "issues": [
+      "存在隐藏 sheet 和合并单元格，库存部分依赖行位置信息解析。"
+    ]
+  },
+  {
+    "source_filename": "福建水泥2025年生产运营.xlsx",
+    "template_type": "operations_plan",
+    "template_name": "福建水泥2025年生产运营.xlsx",
+    "stability": "稳定",
+    "risk_level": "低",
+    "record_count": 3336
+  }
+]

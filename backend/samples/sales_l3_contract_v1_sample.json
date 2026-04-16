@@ -1,0 +1,187 @@
+{
+  "level": "L3",
+  "contract_version": "v1",
+  "period": "2025-12",
+  "rows": [
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建熙奇建材有限公司-南安",
+      "sales_volume": 53931.6,
+      "amount_total": 11120018.82,
+      "avg_price": 206.19
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建熙奇建材有限公司-惠安/泉港",
+      "sales_volume": 49641.0,
+      "amount_total": 10265880.24,
+      "avg_price": 206.8
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "厦门鹭特建材有限公司--泉州",
+      "sales_volume": 47641.56,
+      "amount_total": 9868325.88,
+      "avg_price": 207.14
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州晟福泥贸易有限公司--闽宏",
+      "sales_volume": 41673.15,
+      "amount_total": 10418287.5,
+      "avg_price": 250.0
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "厦门琨愷贸易有限公司",
+      "sales_volume": 37221.18,
+      "amount_total": 7890890.16,
+      "avg_price": 212.0
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州晟福泥贸易有限公司--港后方铁路",
+      "sales_volume": 36719.49,
+      "amount_total": 8996275.05,
+      "avg_price": 245.0
+    },
+    {
+      "region_name": "宁德",
+      "raw_region_name": "宁德销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建恒卓建材有限公司--蕉城",
+      "sales_volume": 30087.56,
+      "amount_total": 6251910.0,
+      "avg_price": 207.79
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建熙奇建材有限公司-晋江/石狮",
+      "sales_volume": 29451.84,
+      "amount_total": 6108202.08,
+      "avg_price": 207.4
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "厦门珑琦商贸有限公司--三航混凝土",
+      "sales_volume": 27916.5,
+      "amount_total": 5778715.5,
+      "avg_price": 207.0
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州晟福泥贸易有限公司--长乐",
+      "sales_volume": 27457.68,
+      "amount_total": 7001708.4,
+      "avg_price": 255.0
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "北京凯通物资有限公司--长乐机场G2高速",
+      "sales_volume": 26232.9,
+      "amount_total": 5390938.35,
+      "avg_price": 205.5
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州福泽贸易有限公司",
+      "sales_volume": 25393.08,
+      "amount_total": 6694498.32,
+      "avg_price": 263.63
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州正昊建材有限公司--闽亚",
+      "sales_volume": 24400.62,
+      "amount_total": 6100155.0,
+      "avg_price": 250.0
+    },
+    {
+      "region_name": "宁德",
+      "raw_region_name": "宁德销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建丰全贸易有限公司--G237国道",
+      "sales_volume": 24243.87,
+      "amount_total": 5091212.7,
+      "avg_price": 210.0
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "抚州市源建水泥有限责任公司--抚州",
+      "sales_volume": 22148.07,
+      "amount_total": 4208133.3,
+      "avg_price": 190.0
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福州正昊建材有限公司--散装",
+      "sales_volume": 21998.34,
+      "amount_total": 5829560.1,
+      "avg_price": 265.0
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "福建熙奇建材有限公司--德化",
+      "sales_volume": 21671.64,
+      "amount_total": 4486029.48,
+      "avg_price": 207.0
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "莆田海讯建材有限公司",
+      "sales_volume": 20804.7,
+      "amount_total": 4309269.0,
+      "avg_price": 207.13
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "厦门珑琦商贸有限公司--漳州",
+      "sales_volume": 20659.41,
+      "amount_total": 4379794.92,
+      "avg_price": 212.0
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "product_name": "P.O 42.5",
+      "customer_name": "莆田市平海湾建材有限公司",
+      "sales_volume": 20559.0,
+      "amount_total": 7997451.0,
+      "avg_price": 389.0
+    }
+  ]
+}

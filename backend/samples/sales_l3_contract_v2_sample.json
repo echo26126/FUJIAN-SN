@@ -1,0 +1,187 @@
+{
+  "level": "L3",
+  "contract_version": "v2",
+  "period": "2025-12",
+  "rows": [
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "基础客户",
+      "sales_volume": 160597.5,
+      "amount_total": 32751694.98,
+      "avg_price": 203.94
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 137379.69,
+      "amount_total": 34712296.83,
+      "avg_price": 252.67
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州北销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "基础客户",
+      "sales_volume": 122676.42,
+      "amount_total": 31166324.49,
+      "avg_price": 254.05
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 89313.21,
+      "amount_total": 17747043.15,
+      "avg_price": 198.71
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 85916.25,
+      "amount_total": 18997589.76,
+      "avg_price": 221.12
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 81697.89,
+      "amount_total": 17127126.9,
+      "avg_price": 209.64
+    },
+    {
+      "region_name": "宁德",
+      "raw_region_name": "宁德销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 69806.02,
+      "amount_total": 14714782.05,
+      "avg_price": 210.8
+    },
+    {
+      "region_name": "泉州",
+      "raw_region_name": "泉州销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 68983.8,
+      "amount_total": 14303570.16,
+      "avg_price": 207.35
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 56137.86,
+      "amount_total": 11698330.65,
+      "avg_price": 208.39
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 55186.56,
+      "amount_total": 10573037.28,
+      "avg_price": 191.59
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "三明销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 49544.52,
+      "amount_total": 10751095.02,
+      "avg_price": 217.0
+    },
+    {
+      "region_name": "宁德",
+      "raw_region_name": "宁德销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 47260.74,
+      "amount_total": 9975605.4,
+      "avg_price": 211.08
+    },
+    {
+      "region_name": "南平",
+      "raw_region_name": "南平销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "基础客户",
+      "sales_volume": 42678.39,
+      "amount_total": 8979857.34,
+      "avg_price": 210.41
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "三明销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 42228.15,
+      "amount_total": 9644825.4,
+      "avg_price": 228.4
+    },
+    {
+      "region_name": "厦漳",
+      "raw_region_name": "厦漳销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "基础客户",
+      "sales_volume": 37221.18,
+      "amount_total": 7890890.16,
+      "avg_price": 212.0
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 31211.52,
+      "amount_total": 8308017.15,
+      "avg_price": 266.18
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "基础客户",
+      "sales_volume": 30719.04,
+      "amount_total": 6369706.38,
+      "avg_price": 207.35
+    },
+    {
+      "region_name": "三明",
+      "raw_region_name": "安砂销售部",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "工程客户",
+      "sales_volume": 28007.34,
+      "amount_total": 6026307.06,
+      "avg_price": 215.17
+    },
+    {
+      "region_name": "福州",
+      "raw_region_name": "福州南销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 23759.61,
+      "amount_total": 6221386.95,
+      "avg_price": 261.85
+    },
+    {
+      "region_name": "莆田",
+      "raw_region_name": "莆田销售区域",
+      "model_spec_name": "P.O42.5 / 散装",
+      "customer_type": "大型终端客户",
+      "sales_volume": 15650.88,
+      "amount_total": 3857840.67,
+      "avg_price": 246.49
+    }
+  ]
+}

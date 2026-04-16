@@ -1,0 +1,47 @@
+[
+  {
+    "template_type": "sales_order",
+    "metric_name": "sales_order_actual",
+    "record_date": "2025-12-31",
+    "org_name": "安砂建福",
+    "region_name": "福州",
+    "product_name": "P.O 52.5",
+    "quantity": 40.88,
+    "price": 218.27,
+    "amount": 8922.81,
+    "inventory_category": "水泥库存",
+    "customer_name": "",
+    "destination": "",
+    "source_file_name": "12月销售订单数据.xls"
+  },
+  {
+    "template_type": "sales_order",
+    "metric_name": "sales_order_actual",
+    "record_date": "2025-12-31",
+    "org_name": "福州炼石",
+    "region_name": "福州",
+    "product_name": "M32.5",
+    "quantity": 10.0,
+    "price": 262.88,
+    "amount": 2628.82,
+    "inventory_category": "水泥库存",
+    "customer_name": "",
+    "destination": "",
+    "source_file_name": "12月销售订单数据.xls"
+  },
+  {
+    "template_type": "sales_order",
+    "metric_name": "sales_order_actual",
+    "record_date": "2025-12-31",
+    "org_name": "福建永安建福",
+    "region_name": "厦漳",
+    "product_name": "P.O 42.5",
+    "quantity": 40.0,
+    "price": 189.49,
+    "amount": 7579.79,
+    "inventory_category": "水泥库存",
+    "customer_name": "",
+    "destination": "",
+    "source_file_name": "12月销售订单数据.xls"
+  }
+]
